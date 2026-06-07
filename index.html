@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY GEAR PICKS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── VARIABLES ── */
+:root{
+  --bg:#000;--s1:#0a0a0a;--s2:#111;--s3:#1a1a1a;
+  --b1:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.14);
+  --txt:#efefef;--muted:#666;--acc:#a855f7;--acc2:#7c3aed;
+  --fd:'Bebas Neue',sans-serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--fb);font-size:15px;line-height:1.6;min-height:100vh}
+
+/* ── HEADER ── */
+header{
+  border-bottom:1px solid var(--b1);padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;position:sticky;top:0;
+  background:rgba(0,0,0,0.92);backdrop-filter:blur(16px);z-index:200;
+}
+.logo{font-family:var(--fd);font-size:26px;letter-spacing:3px;color:var(--txt)}
+.logo em{color:var(--acc);font-style:normal}
+.hd-tag{font-family:var(--fm);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+
+/* ── HERO ── */
+.hero{padding:72px 48px 56px;border-bottom:1px solid var(--b1);overflow:hidden;position:relative}
+.hero-ghost{
+  position:absolute;top:-24px;left:-8px;
+  font-family:var(--fd);font-size:clamp(100px,18vw,200px);
+  color:rgba(255,255,255,.02);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;
+}
+.hero h1{
+  font-family:var(--fd);font-size:clamp(48px,7vw,88px);
+  line-height:.93;letter-spacing:2px;position:relative;z-index:1;
+}
+.hero h1 .hl{color:var(--acc)}
+.hero-sub{
+  margin-top:18px;font-size:13px;color:var(--muted);
+  font-family:var(--fm);letter-spacing:.06em;position:relative;z-index:1;
+}
+.hero-sub::before{content:'// ';color:var(--acc2)}
+
+/* ── TABS ── */
+.tabs-bar{padding:0 48px;border-bottom:1px solid var(--b1);display:flex;gap:0;overflow-x:auto}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tb{
+  background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--muted);font-family:var(--fd);font-size:21px;letter-spacing:1px;
+  padding:18px 28px 16px;cursor:pointer;white-space:nowrap;
+  transition:color .18s,border-color .18s;
+}
+.tb:hover{color:var(--txt)}
+.tb.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tb sup{font-family:var(--fm);font-size:9px;opacity:.5;margin-left:3px}
+
+/* ── PANELS ── */
+.panel{display:none;padding:40px 48px}
+.panel.on{display:block}
+
+/* ── GRID ── */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1px;background:var(--b1);border:1px solid var(--b1);
+}
+
+/* ── CARD ── */
+.pc{background:var(--bg);display:flex;flex-direction:column;cursor:pointer;transition:background .18s}
+.pc:hover{background:var(--s2)}
+
+/* THUMB */
+.thumb{
+  aspect-ratio:16/10;background:var(--s3);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;border-bottom:1px solid var(--b1);
+}
+.thumb img{width:65%;height:65%;object-fit:contain;transition:transform .3s;filter:brightness(.88)}
+.pc:hover .thumb img{transform:scale(1.07);filter:brightness(1)}
+.cat-pill{
+  position:absolute;top:10px;left:10px;
+  font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--acc);color:#000;padding:3px 8px;
+}
+
+/* BODY */
+.pb{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.pname{font-family:var(--fd);font-size:19px;letter-spacing:.5px;line-height:1.05;color:var(--txt)}
+.pdesc{font-size:11px;color:var(--muted);font-family:var(--fm);line-height:1.5}
+.pprice{font-family:var(--fd);font-size:26px;color:var(--acc);letter-spacing:1px;line-height:1}
+.pacts{display:flex;gap:7px;margin-top:2px}
+.btn-buy{
+  flex:1;padding:9px 0;text-align:center;
+  font-family:var(--fm);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  text-decoration:none;background:var(--acc);color:#000;font-weight:500;
+  border:1px solid var(--acc);transition:background .15s;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.btn-buy:hover{background:#d9ff60}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--b1);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer p{font-family:var(--fm);font-size:10px;color:var(--muted)}
+footer .dot{color:var(--acc);margin:0 6px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.pc{animation:fadeUp .35s ease both}
+.pc:nth-child(1){animation-delay:.04s}
+.pc:nth-child(2){animation-delay:.09s}
+.pc:nth-child(3){animation-delay:.14s}
+.pc:nth-child(4){animation-delay:.19s}
+.pc:nth-child(5){animation-delay:.24s}
+.pc:nth-child(6){animation-delay:.29s}
+.pc:nth-child(7){animation-delay:.34s}
+.pc:nth-child(8){animation-delay:.39s}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  header,.hero,.tabs-bar,.panel,footer{padding-left:18px;padding-right:18px}
+  .tb{padding:16px 14px 14px;font-size:18px}
+  .hero{padding-top:44px}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<<header>
+  <div class="logo">MY <em>GEAR</em> PICKS</div>
+  <div class="hd-tag">Real links · Real prices</div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-ghost">GEAR</div>
+  <h1>THE BEST<br><span class="hl">DESK GEAR</span><br>I'VE FOUND.</h1>
+  <p class="hero-sub">Curated mouse, keyboard & setup accessories</p>
+</section>
+
+<!-- ═══════ TABS ═══════ -->
+<<nav class="tabs-bar" role="tablist">
+  <button class="tb on" onclick="switchTab('mice',this)" role="tab">Mouse<sup>8</sup></button>
+  <button class="tb" onclick="switchTab('keyboards',this)" role="tab">Keyboards<sup>8</sup></button>
+  <button class="tb" onclick="switchTab('mousepads',this)" role="tab">Mousepads<sup>8</sup></button>
+  
+  <button class="tb" onclick="switchTab('laptops',this)" role="tab">Laptops<sup>8</sup></button>
+</nav>
+
+<!-- ═══════ PANELS ═══════ -->
+<<main>
+  <section id="tab-mice" class="panel on" aria-label="Mice"></section>
+  <section id="tab-keyboards" class="panel" aria-label="Keyboards"></section>
+  <section id="tab-mousepads" class="panel" aria-label="Mousepads"></section>
+  <section id="tab-pc" class="panel" aria-label="PC"></section>
+  <section id="tab-laptops" class="panel" aria-label="Laptops"></section>
+</main>
+
+<!-- ═══════ FOOTER ═══════ -->
+<<footer>
+  <p>MY GEAR PICKS<span class="dot">&#9679;</span>STUFF I FOUND THAT LOOKS GOOD</p>
+  <p>All links go to the website where you can buy.</p>
+</footer>
+
+<!-- ════════════════════════════════════════
+     PRODUCT DATA
+     ════════════════════════════════════════ -->
+<script>
+/*
+  HOW TO ADD A NEW PRODUCT:
+  1. Find the right category below (mice, keyboards, mousepads, pc, laptops)
+  2. Copy any existing product block (the { ... } part)
+  3. Paste it after the last one, add a comma
+  4. Change the name, desc, price, cat, img, and buyUrl
+
+  EXAMPLE — adding a new mouse:
+    {
+      name: "My New Mouse",
+      desc: "Cool specs here",
+      price: "£99.99",
+      cat: "Wireless",
+      img: "https://...image-link...",
+      buyUrl: "https://...buy-link..."
+    },
+
+  NOTE: The LAST product in each list should NOT have a comma after it.
+*/
+
+const products = {
+
+  /* ── MICE ── */
+  mice: [
+    {
+      name: "Logitech G Pro X Superlight 2",
+      desc: "HERO 2 25K sensor · 60h battery · 60g ultralight",
+      price: "£140",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511715492618834051/Screenshot_2026-06-03_135558-removebg-preview.png?ex=6a217643&is=6a2024c3&hm=9d01c3d7b6fca37230d2bde8d3a7bd18b7c53a5bb70166d2cc15442741451e93&",
+      buyUrl: "https://www.logitechg.com/en-gb/shop/p/pro-x2-superlight-wireless-mouse"
+    },
+    {
+      name: "Razer DeathAdder V3 HyperSpeed",
+      desc: "Focus X 26K sensor · 90h battery · Ergonomic",
+      price: "£60",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511715953636020447/Screenshot_2026-06-03_135854-removebg-preview.png?ex=6a2176b1&is=6a202531&hm=c9186fb49aca7db102c20c2d67ef9e7940a77e012696fec94ab2a91e850a0b6f&",
+      buyUrl: "https://www.amazon.co.uk/Razer-DeathAdder-HyperSpeed-lightweight-sports/dp/B0D384K6L9?th=1"
+    },
+    {
+      name: "Aerox 3 Wireless",
+      desc: "Purposefully designed holey shell reduces weight",
+      price: "£70",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511716529375281212/Screenshot_2026-06-03_140054-removebg-preview.png?ex=6a21773a&is=6a2025ba&hm=dff9de0011b758d316e6c6c2f4aecc8d464e2155e1b5faf23134641b8a8565cd&",
+      buyUrl: "https://steelseries.com/en-gb/gaming-mice/aerox-3-2022?color=onyx&connectivityType=wireless"
+    },
+    {
+      name: "SteelSeries Rival 650",
+      desc: "Dual sensor · Adjustable weight · TrueMove3+",
+      price: "£110.99",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511716769725939833/Screenshot_2026-06-03_140224-removebg-preview.png?ex=6a217774&is=6a2025f4&hm=b8c3391de673a413378bda9a8af1c926d0e42c25e756750bd2f41b73ecef4e14&",
+      buyUrl: "https://steelseries.com/en-gb/gaming-mice/rival-650"
+    },
+    {
+      name: "logitechg g505",
+      desc: " LIGHTSPEED Wireless Gaming Mouse, HERO 12K Sensor, 12,000 DPI, Lightweight, 6 Programmable Buttons, 250h Battery Life, On-Board Memory, PC/Mac - Black",
+      price: "£35.99",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511824154989564008/Screenshot_2026-06-03_210857-removebg-preview.png?ex=6a21db76&is=6a2089f6&hm=22633e2773c2f030c0c3cc1e52ca90a574474f47f0c2d40ec7e2806083ac8675&",
+      buyUrl: "https://www.amazon.co.uk/Logitech-Wireless-Lightweight-Programmable-compatible/dp/B07CGPZ3ZQ?crid=2QBJSTOXN256B&dib=eyJ2IjoiMSJ9.DKCNrTf4k_9xFgx-oNWWNwyTSe9q8BF-37ZNyOBtcAvGBx3zcgavjre_cgnLyp74.rl18IrJfNf4yZmIhiZEWkMprX2hq1IQnZ-h_KYculqs&dib_tag=se&keywords=logitech%2Bg505&qid=1780517811&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=%2Caps%2C193&sr=8-2&th=1"
+    },
+    {
+      name: "Razer Viper V3",
+      desc: "HyperSpeed Wireless Gaming Mouse",
+      price: "£60",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511827154063724605/Screenshot_2026-06-03_212045-removebg-preview.png?ex=6a21de41&is=6a208cc1&hm=7c8664ccee15703d18b2d3b92fd741e84a4af71d46e890ed088dd14bd092e333&",
+      buyUrl: "https://www.amazon.co.uk/Razer-Viper-V3-HyperSpeed-Mechanical/dp/B0CBCPB2T1?source=ps-sl-shoppingads-lpcontext&smid=A3UBJDOL1T57KY&th=1"
+    },
+    {
+      name: "Glorious Model O Wireless",
+      desc: "Gaming Model O Wireless Gaming Mouse - Superlight, 69g Honeycomb Design, RGB, Ambidextrous, Lag Free 2.4GHz Wireless, Up To 71 Hours Battery - Matte White ",
+      price: "£79.99",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511829279539855640/Screenshot_2026-06-03_212832-removebg-preview.png?ex=6a21e03c&is=6a208ebc&hm=b33c81be0666431fa18ce0148d546d06f5c8e56a3bc2a8ad931f03cfd7f1302a&",
+      buyUrl: "https://www.amazon.co.uk/Glorious-PC-Gaming-Race-Model/dp/B08HR9S2B7?th=1"
+    },
+    {
+      name: "Logitech G PRO X SUPERLIGHT 2 ",
+      desc: " Wireless Gaming Mouse, made for esports HERO 25K Sensor, Ultra Lightweight 63g, Programmable Buttons, Up to 70h Battery Life, ZERO-ADDITIVE PTFE FEET, PC/Mac - Black ",
+      price: "£98.73",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511840481691045938/Screenshot_2026-06-03_221359-removebg-preview.png?ex=6a21eaab&is=6a20992b&hm=d9626d7b37b63809f47ab391c82e84d4608dc5ff913b2a54b866d8b5ecc56b0a&",
+      buyUrl: "https://www.amazon.co.uk/Logitech-Superlight-Wireless-Ultra-light-Programmable/dp/B07W5JKPJX?th=1"
+    }
+  ],
+
+  /* ── KEYBOARDS ── */
+  keyboards: [
+    {
+      name: "Keychron Q1 Pro",
+      desc: "75% layout · QMK/VIA · Hot-swap · Wireless",
+      price: "£170",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511720036262215784/image.png?ex=6a217a7f&is=6a2028ff&hm=20b4b05e865e78b630c61075caa77e2ba88ae16784e575702c81304f204b284d&",
+      buyUrl: "https://www.keychron.com/products/keychron-q1-pro-qmk-via-wireless-custom-mechanical-keyboard"
+    },
+    {
+      name: "ADX FireFight Advanced MK16",
+      desc: "Smart backlight · Multi-device · Low-profile",
+      price: "£19.99",
+      cat: "Wired",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511691759250309232/image.png?ex=6a216029&is=6a200ea9&hm=34aaf6e6c97c49bb1e2472df215c5638125025e832b9ac4f92dc24898a3b5e0e&",
+      buyUrl: "https://www.currys.co.uk/products/adx-firefight-advanced-mk16-60-mechanical-gaming-keyboard-black-10262697.html?searchTerm=adx%20keybord#collapseFour"
+    },
+    {
+      name: "Corsair K70 RGB Pro",
+      desc: "Cherry MX · Full-size · PBT keycaps · USB Passthrough",
+      price: "£97.52",
+      cat: "Wired",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511717687712157806/image.png?ex=6a21784f&is=6a2026cf&hm=f4998861152d7abeca82bb4b48101d35083f09669051327c46555dd5aec1b852&",
+      buyUrl: "https://www.amazon.co.uk/Corsair-Mechanical-Gaming-Keyboard-Switches/dp/B09N441FQG?th=1"
+    },
+    {
+      name: "Ducky One X Mini",
+      desc: "Wireless 60% Inductive Keyboard: Tri-Mode, Rapid Trigger, Linear Inductive Switches",
+      price: "£158.51",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511718031599079464/Screenshot_2026-06-03_140721-removebg-preview.png?ex=6a2178a1&is=6a202721&hm=3a1a5724e23122812174e00d221eac6d3a19283e2bc4dde2b7d036d5025eae58&",
+      buyUrl: "https://www.amazon.co.uk/Ducky-Mini-Wireless-Inductive-Keyboard/dp/B0DHS2V88H"
+    },
+    {
+      name: "Wooting 60HE+",
+      desc: "Rapid trigger · Analog input · 60% · Lekker switches",
+      price: "£197.90",
+      cat: "Wired",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513261286152999026/Screenshot_2026-06-07_201919-removebg-preview.png?ex=6a2715e5&is=6a25c465&hm=625756a992f9d8e16977952d9070e24fcf1a8e987f7b44825e7f5c294d1ff626&",
+      buyUrl: "https://www.maxgaming.com/en/gaming-keyboard/wooting-60he-ansi"
+    },
+    {
+      name: "Odin Gaming Nova 65",
+      desc: "Odin Gaming Nova 65 Black Aluminum Barebones 65% Hotswap RGB Mechanica",
+      price: "£135.99",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513262520587255988/Screenshot_2026-06-07_202352-removebg-preview.png?ex=6a27170b&is=6a25c58b&hm=c6bc9914992e627f2286af0729d8cc013508a8e62256d42a3c94ce9a4623d46d&",
+      buyUrl: "https://mechanicalkeyboards.com/products/odin-gaming-nova65-nova-black"
+    },
+    {
+      name: "SteelSeries Apex Pro TKL",
+      desc: "OmniPoint 2.0 switches · Adjustable actuation · OLED display",
+      price: "£179.99",
+      cat: "Wired",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513263257664749688/Screenshot_2026-06-07_202731-removebg-preview.png?ex=6a2717bb&is=6a25c63b&hm=f6cd52a9dc5643652c4bf1814e79ffc98e61065aff0daeaa4f69f26f983eae84&",
+      buyUrl: "https://steelseries.com/en-gb/gaming-keyboards/apex-pro-2023?keyboardLanguage=english&connectivityType=wired"
+    },
+    {
+      name: "ATTACK SHARK X85 Gasket Mechanical Keyboard with Knob,75%",
+      desc: "ATTACK SHARK X85 Gasket Mechanical Keyboard with Knob,75% Tri-Mode(BT5.0/2.4G/USB-C) Wireless Gaming Keyboard &Five-Layer Padding, RGB,5000mAh, Hot-Swappable Side Print PBT Keycaps(Black Gradient) ",
+      price: "£60",
+      cat: "Wireless",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513265553496866906/Screenshot_2026-06-07_203641-removebg-preview.png?ex=6a2719df&is=6a25c85f&hm=7ed8b1cad3cec16f632804ba8e1e56b267aa099138131e19c35f5f2d35772a9f&",
+      buyUrl: "https://www.amazon.co.uk/ATTACK-SHARK-Mechanical-Five-Layer-Hot-Swappable/dp/B0CZCMK3SB?th=1"
+    }
+  ],
+
+  /* ── MOUSEPADS ── */
+  mousepads: [
+    {
+      name: "Wallhack Glass Mousepad",
+      desc: "Drift Sora Glass Mouse Pad JAPAN NEW",
+      price: "£370.76",
+      cat: "Glass",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511791809741717534/image.png?ex=6a21bd57&is=6a206bd7&hm=bd8d2ff393ca7fae2bbc4bf9163bd0a20d61ed77815f462691f1b4890ebb5fb8&",
+      buyUrl: "https://www.ebay.co.uk/itm/405587881674"
+    },
+    {
+      name: "Logitech G740 Large Thick",
+      desc: "Optimised for Gaming Sensors · 460 x 400 x 5 mm · Non-Slip",
+      price: "£35",
+      cat: "Cloth",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511793252280303646/image.png?ex=6a21beaf&is=6a206d2f&hm=22a9b561ad9a55a8c00f4ab114d16d10873d433bdd47254e4d901dfa30f1ee5d&",
+      buyUrl: "https://www.amazon.co.uk/Logitech-Optimised-Moderate-Friction-Accessories-Black/dp/B07W4DHK3P?th=1/"
+    },
+    {
+      name: "D-Glow Ying x SAKI",
+      desc: "Glass Gaming Mouse Pad · Precision Control · XL 400x500mm · 3mm Tempered Glass",
+      price: "£50",
+      cat: "Glass",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511794506876322073/image.png?ex=6a21bfda&is=6a206e5a&hm=11a7b44e8aaa07fa32930b9ebfde3d21f8afb05bc9d123da5ec5c376cd36ef72&",
+      buyUrl: "https://www.amazon.co.uk/Precision-Control-400x500mm-Thickness-Tempered-Colorful/dp/B0DM5XQ8YH"
+    },
+    {
+      name: "Zero Two Mouse Pad",
+      desc: "Anime Mouse Pad · Large desk mat · Zero Two design",
+      price: "£43",
+      cat: "Cloth",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511795955949633746/image.png?ex=6a21c133&is=6a206fb3&hm=569e12fd2d05357df2cbc4383ffaffb3e191b417d77a2f73063d791555efa8c4&",
+      buyUrl: "https://wrapime.com/product/zero-two-mouse-pad/"
+    },
+    {
+      name: "TALONGAMES",
+      desc: "TALONGAMES Glass Gaming Mouse Pad 稲荷 INARI, Special High-Speed Coating, Ultimate Speed, Ultra-Thin 1mm Design, High Precision, Esports, Silicone Anti-Slip Base, 490×420mm ULTRAPAD, Art Series ",
+      price: "£102.98",
+      cat: "glass",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513266744364368053/image.png?ex=6a271afa&is=6a25c97a&hm=03733bb383d54777e0ee05b25ce8bd08c58ecde9eddfe74ce343ab7592428f34&",
+      buyUrl: "https://www.amazon.co.uk/TALONGAMES-High-Speed-Ultra-Thin-Precision-Anti-Slip-Inari/dp/B0GSQ8QPRG?crid=15JXA6DCADGWP&dib=eyJ2IjoiMSJ9.FEp6SQXOcS7k2ntaOlpkosLMSxQqGpESTZDOWI6kbLmNXddsrJN3wRpJTfdszJq34LhYLVKpQz2GFUpu_qd9fw_yQD3BPmPV5780lvZ63zAhl3q2eDcmR1AexP0C_x9vuIrFoPZ7DEkDJL6o9PDjWenlhIv7roG88BFNCFtLLBsnLLp61RDg6fFFnNOZ3bP882ABiQs74zoBMvXB2miiM-d9tU-hUJ5oZMM4Y0CSo9o.iRDBf43N37dP-MQbXelIFT7wb8iI8-4hbpFHyI7QJEo&dib_tag=se&keywords=glass%2Bmousepad%2Banime&qid=1780861283&sprefix=glass%2Bmousepad%2Bani%2Caps%2C186&sr=8-4&th=1"
+    },
+    {
+      name: "KIBU Gear Ooka",
+      desc: "KIBU Gear Ooka Glass Gaming Mouse Pad XL (490×420mm) – 3mm Thick 9H Tempered Glass Surface with Micro-Etching, 2.5D Rounded Edge, Non-Slip Silicone Base, Smooth & Durable for Gaming ",
+      price: "£115",
+      cat: "glass",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513267941460803676/image.png?ex=6a271c18&is=6a25ca98&hm=08e05c62dda62d593bc8e3f15f0bb67cc9eae7dbcc889f018875304ea7fa7eeb&",
+      buyUrl: "https://www.amazon.co.uk/KIBU-Glass-Gaming-Mouse-490%C3%97420mm-Pink/dp/B0FWCK252B?crid=18UM3G6YKW1G9&dib=eyJ2IjoiMSJ9.VTafNVpPYYVH7YhSOV6gC0g0UhCsfPpnIiq_2P1jIECDsNwmU2BXhbRBe0Uz_xtzXs3CXJJPwv4BYY5xwNwTfoWOoo3wZ6J2FmiKdGG_yA3LzTqevs_-uY508b8aMUk1vN-TpIRVys9UiWLnKPVsgoh_kmLI4uAohd3YD08j3JLT1Kg2Fe4YsC3qBu_75bGD.gebdJEZeFf3AWU16jg0NGqhP6LQp93SPtKxUVG6HI1w&dib_tag=se&keywords=glass+mousepad+anime&qid=1780861553&sprefix=glass+mousepad+anime%2Caps%2C310&xpid=bPmpT-rUMz3pj"
+    },
+    {
+      name: "Lethal Gaming Gear Saturn Pro",
+      desc: "Lethal Gaming Gear Saturn Pro XL Extra Soft Mousepad - Red",
+      price: "£47",
+      cat: "Cloth",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513268345644777552/image.png?ex=6a271c78&is=6a25caf8&hm=15004a9a858ce05447f6f4595296c0efa8d983b1cf943f5f8f8ef0d16d865a07&",
+      buyUrl: "https://esportsgear.uk/products/lethal-gaming-gear-saturn-pro-extra-soft-xl-mousepad-red-uk-lgg-saturnpro-xsoft-xl-r"
+    },
+    {
+      name: "PulsarGamingGears x Demon Slayer",
+      desc: "PulsarGamingGears x Demon Slayer - eS2 Esports Professional Level Gaming Mouse Pad/Mat 3mm Thickness Anti-Slip Base Anti-Fray Precision Stitching 19.3in x 16.5in (XL, Zenitsu) ",
+      price: "£29.99",
+      cat: "Cloth",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513268746356134069/image.png?ex=6a271cd8&is=6a25cb58&hm=47c5b8d0698f660eecd18dba0848ae157c1bb9b306af572fd1e21ef12f2d67d1&",
+      buyUrl: "https://www.amazon.com/PulsarGamingGears-Demon-Slayer-Professional-Thickness/dp/B0CYSQS9M5?th=1"
+    }
+  ],
+
+  /* ── PC (MONITOR ARMS) ── */
+  pc: [
+    {
+      name: "ErgoTron LX Desk Arm",
+      desc: "Premium gas-spring arm · 360° rotation · VESA compatible",
+      price: "£189.99",
+      cat: "Monitor Arm",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1511797976631218326/image.png?ex=6a21c315&is=6a207195&hm=38bd085b767fe05972bcb5c48403053512bab152d7f0c5e5c2260d463c850c76&",
+      buyUrl: "https://www.ergotron.com/"
+    },
+    {
+      name: "Amazon Basics Single Monitor Arm",
+      desc: "Budget-friendly · Adjustable tilt · Easy clamp mount",
+      price: "£29.99",
+      cat: "Monitor Arm",
+      img: "https://m.media-amazon.com/images/I/71Y6zMpPpuL._AC_SL1500_.jpg",
+      buyUrl: "https://www.amazon.co.uk/"
+    },
+    {
+      name: "NB North Bayou F80",
+      desc: "Gas spring · 9-20kg load · 360° swivel · Clamp/grommet",
+      price: "£45.99",
+      cat: "Monitor Arm",
+      img: "https://m.media-amazon.com/images/I/71Y6zMpPpuL._AC_SL1500_.jpg",
+      buyUrl: "https://www.amazon.co.uk/"
+    },
+    {
+      name: "Huanuo Dual Monitor Arm",
+      desc: "Dual arm setup · Gas spring · Heavy duty · Full motion",
+      price: "£79.99",
+      cat: "Monitor Arm",
+      img: "https://m.media-amazon.com/images/I/71Y6zMpPpuL._AC_SL1500_.jpg",
+      buyUrl: "https://www.amazon.co.uk/"
+    }
+  ],
+
+  /* ── LAPTOPS ── */
+  laptops: [
+    {
+      name: "ASUS ROG Zephyrus G14",
+      desc: "Ryzen 9 · RTX 4070 · 14 OLED 120Hz · 1.65kg",
+      price: "£1,799.99",
+      cat: "Gaming",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513269418833088674/B8A2F158-05F5-4F74-BBC5-07553D6017BD.png?ex=6a271d78&is=6a25cbf8&hm=72c9d5ffc21d5736f7fda23847a736dcf6e7bb5094caa420cd925a62b616f450&",
+      buyUrl: "https://uk.store.asus.com/rog-zephyrus-g16-2025-ga605-309254287-90nr0ne1-m001m0.html"
+    },
+    {
+      name: "MacBook Pro 14 M4",
+      desc: "M4 chip · 14-core GPU · 18GB RAM · Liquid Retina XDR",
+      price: "£1,699",
+      cat: "Workstation",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513270264497045514/mbp14-m4-2024.png?ex=6a271e42&is=6a25ccc2&hm=75bbe9986e77f5c5555e831efac1df36ef4cfc6875a9549db07ba56d0067495d&",
+      buyUrl: "https://www.apple.com/uk/shop/buy-mac/macbook-pro/14-inch"
+    },
+    {
+      name: "Lenovo Legion Pro 7i",
+      desc: "i9-14900HX · RTX 4090 · 16 240Hz · 32GB DDR5",
+      price: "£3,399.99",
+      cat: "Gaming",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513270619616055347/kzraayjzq2kp900lt9md2yikd5tfsm634210.webp?ex=6a271e96&is=6a25cd16&hm=4ad60f84012cda4945ffd765eb188dbbdf28809acd7201445dad8892263be26c&",
+      buyUrl: "https://www.lenovo.com/gb/en/p/laptops/legion-laptops/legion-pro-series/legion-pro-7i-gen-10-16-inch-intel/len101g0039"
+    },
+    {
+      name: "Dell XPS 15",
+      desc: "Intel Core Ultra 7 · RTX 4050 · 15.6 3.5K OLED · 16GB",
+      price: "£1,399",
+      cat: "Workstation",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513271355179798778/Screenshot_2026-06-07_205935-removebg-preview.png?ex=6a271f46&is=6a25cdc6&hm=5de46714a63cd964e73126ecb71cc571cf7ddacdda44a0190752f2bcbdd539d5&",
+      buyUrl: "https://www.dell.com/en-uk/shop/cty/pdp/spd/xps-15-9500-laptop"
+    },
+    {
+      name: "MSI Stealth 16 AI Studio",
+      desc: "Core Ultra 9 · RTX 4070 · 16 240Hz · 64GB · 2TB",
+      price: "£1,727.98",
+      cat: "Gaming",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513272098519257191/MSI-Stealth-16-AI-Studio-A1V-Keyboard.png?ex=6a271ff7&is=6a25ce77&hm=2bd75ce3d64b2b67d67962e41c2b224969a12ed698030e5a909405a41f56f51c&",
+      buyUrl: "https://www.amazon.co.uk/MSI-Stealth-AI-Studio-16/dp/B0CS6WHBM7"
+    },
+    {
+      name: "Razer Blade 16",
+      desc: "i9-14900HX · RTX 4080 · 16 Dual-mode Mini-LED · 32GB",
+      price: "£3,100",
+      cat: "Gaming",
+      img: "https://cdn.discordapp.com/attachments/1498350466629898254/1513272707301769246/20585-1-en-v2.png?ex=6a272088&is=6a25cf08&hm=f604c355d877037959fa7defd3a81109b51be50afb97d3a1451a4f78f3ce8161&",
+      buyUrl: "https://www.razer.com/gb-en/gaming-laptops/razer-blade-16"
+    },
+    {
+      name: "HP OMEN Transcend 14",
+      desc: "Core Ultra 9 · RTX 4070 · 14 120Hz OLED · 2.1kg",
+      price: "£1,499.99",
+      cat: "Gaming",
+      img: "https://cdn.discordapp.com/attachments/1513273460879659230/1513273989949292654/Screenshot_2026-06-07_210938-removebg-preview.png?ex=6a2721ba&is=6a25d03a&hm=0b34eb24fe3fd58bd1fe7c7441ada12627510ebff1f483f76c6d428a9f90a228&",
+      buyUrl: "https://www.hp.com/gb-en/gaming-pc/laptops/2024-omen-transcend14-intel.html"
+    },
+    {
+      name: "Framework Laptop 16",
+      desc: "Modular design · Ryzen 7 7840HS · RX 7700S · 16 165Hz",
+      price: "£1,399",
+      cat: "Workstation",
+      img: "https://cdn.discordapp.com/attachments/1513273460879659230/1513275037203828736/Screenshot_2026-06-07_211418-removebg-preview.png?ex=6a2722b4&is=6a25d134&hm=e70f8d45ca9314f90012ba8e81b1234fda654f48b0ce9f56445166d603583d85&",
+      buyUrl: "https://frame.work/gb/en/laptop16"
+    }
+  ]
+};
+
+
+/* ════════════════════════════════════════
+   ENGINE — You don't need to touch anything below this line.
+   ════════════════════════════════════════ */
+
+const built = {};
+
+function buildGrid(key) {
+  if (built[key]) return;
+  built[key] = true;
+
+  const section = document.getElementById('tab-' + key);
+  const grid    = document.createElement('div');
+  grid.className = 'pgrid';
+
+  products[key].forEach((p) => {
+    const card = document.createElement('div');
+    card.className = 'pc';
+    card.innerHTML = `
+      <div class="thumb">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.2'">
+        <span class="cat-pill">${p.cat}</span>
+      </div>
+      <div class="pb">
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="pprice">${p.price}</div>
+        <div class="pacts">
+          <a class="btn-buy" href="${p.buyUrl}" target="_blank" rel="noopener">Buy now &rarr;</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+}
+
+function switchTab(key, btn) {
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(s => s.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tab-' + key).classList.add('on');
+  buildGrid(key);
+}
+
+/* Load the first tab on page open */
+buildGrid('mice');
+</script>
+</body>
+</html>
